@@ -56,7 +56,7 @@
 /* ===== Dynamic Fizzy hero (Oct 2026) ===== */
 .cine-hero{display:grid;grid-template-columns:minmax(0,720px);gap:clamp(20px,3.5vw,48px);align-items:center}
 .cine-copy{position:relative;z-index:2;min-width:0}
-.cine-hero .cine-title{font-size:clamp(44px,5.4vw,92px)}
+.cine-hero .cine-title{font-size:clamp(48px,5.9vw,98px)}
 .cine-visual{position:relative;z-index:1;min-width:0;margin-left:clamp(-90px,-6vw,-24px)}
 .fizz-stage{position:relative;width:min(100%,480px);aspect-ratio:520/560;margin:0 auto;--mx:0px;--my:0px}
 .fizz-disc{position:absolute;inset:4% 2%;width:96%;height:92%;transform:translate(calc(var(--mx)*.35),calc(var(--my)*.35));animation:fizzSpin 32s linear infinite;filter:drop-shadow(0 18px 30px rgba(43,33,25,.30))}
@@ -94,12 +94,13 @@
 }
 
 /* ===== Hero: Latest work player (Nov 2026) ===== */
-@media(min-width:901px){.cine-hero{grid-template-columns:minmax(0,1fr) minmax(0,540px)}}
-.hero-latest{margin-left:0}
+@media(min-width:901px){.cine-hero{grid-template-columns:minmax(0,1fr) minmax(0,540px)}.cine-visual{min-height:0}.hero-latest{min-height:0}.hl-card{min-height:0}.hl-eyebrow{position:absolute;bottom:100%;right:8px;margin:0 0 3px}}
+.hero-latest{margin-left:0;display:flex;flex-direction:column}
 .hl-eyebrow{margin:0;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .hl-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:2px 4px 12px}
 .hl-logo{height:48px;width:auto;display:block}
-.hl-card{background:linear-gradient(160deg,rgba(216,90,32,.78),rgba(216,90,32,.64));border:1px solid #D85A20;border-radius:16px;padding:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 24px 50px rgba(8,8,10,.35)}
+.hl-card{background:linear-gradient(155deg,rgba(175,224,248,.93),rgba(126,196,235,.87) 55%,rgba(84,165,218,.85));border:0;border-radius:16px;padding:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 24px 50px rgba(8,8,10,.35);flex:1;display:flex;flex-direction:column}
+.hl-eyebrow{font-family:"Clash Display","Geist",sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em;color:#fff;margin:0 8px 3px 0;text-align:right;text-transform:lowercase}
 .hl-hold{background:transparent;border:0;border-radius:0;padding:16px 18px;box-shadow:none;margin-top:14px}
 .hl-hold h3{margin:0 0 4px;font-size:19px;color:#FFF7FA;letter-spacing:-.01em}
 .hl-hold p{margin:0 0 12px;font-size:13.5px;line-height:1.5;color:rgba(255,244,248,.82)}
@@ -110,13 +111,17 @@
 .hl-hold .hold-pill.on{display:inline-block}
 .hl-hold .hold-note{display:none;margin:10px 0 0;font-size:13px;color:rgba(255,244,248,.82);font-style:italic}
 .hl-hold .hold-note.on{display:block}
-.hl-card video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:10px;background:transparent;border:1px solid #B0400F;box-sizing:border-box;object-fit:cover}
-.hl-body{padding:14px 6px 6px}
-.hl-title{margin:0 0 8px;font-size:clamp(20px,1.8vw,24px);line-height:1.2;color:#FFF7FA;letter-spacing:-.01em}
+.hl-card video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:10px;background:transparent;border:0;box-sizing:border-box;object-fit:cover}
+.hl-body{padding:14px 6px 6px;margin-top:auto}
+.hl-title{margin:0 0 8px;font-size:clamp(20px,1.8vw,24px);line-height:1.2;color:#0E2A47;letter-spacing:-.01em}
 .hl-line{margin:0 0 12px;font-size:15px;line-height:1.55;color:rgba(255,244,248,.88)}
 .hl-specs{white-space:nowrap;opacity:.72}
-.hl-link{font-weight:650;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
-.hl-link:hover{color:#fff;border-color:#fff}
+.hl-link{display:inline-block;margin-top:2px;font-weight:650;font-size:13.5px;color:#FFFFFF;text-decoration:none;border:0;border-radius:999px;padding:7px 14px;background:rgba(14,42,71,.38)}
+.hl-specsline{margin:0;font-size:13px;font-weight:600;letter-spacing:-.01em;color:rgba(14,42,71,.88);white-space:nowrap}
+.hl-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+@media(max-width:600px){.hl-row{flex-wrap:wrap;row-gap:10px}.hl-row .hl-link{margin-left:auto}}
+.hl-row .hl-link{margin-top:0;flex:none}
+.hl-link:hover{color:#FFFFFF;background:rgba(14,42,71,.55)}
 
 .showcase-feature{margin:26px 0}
 .showcase-feature .flag-card{margin:0}
@@ -169,6 +174,10 @@ main section.cta-band-white .btn-primary{background:#1A120C;border-color:#1A120C
 .cine-sub{color:#FFF}
 .cine .btn-ghost{background:rgba(8,8,10,.28);color:#fff}
 .cine .btn-ghost:hover{color:#fff;border-color:#D85A20}
+.cine .btn-ghost-cine{background:#D85A20;border-color:#D85A20;color:#fff}
+.cine .btn-ghost-cine:hover{background:#B34700;border-color:#B34700;color:#fff}
+.cine .btn-problems{background:transparent;border-color:#D85A20;color:#fff}
+.cine .btn-problems:hover{background:rgba(216,90,32,.16);border-color:#D85A20;color:#fff}
 .cine .cine-lede{color:#fff}
 .cine-stats{border-top-color:rgba(255,255,255,.28)}
 .cine-stats dd{color:#fff}
@@ -193,7 +202,7 @@ main .cine::after{opacity:1;inset:0 auto;left:50%;width:100vw;transform:translat
 @media(max-width:900px){.pjump-tags{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.pjump-tags{grid-template-columns:repeat(2,1fr)}.pjump-tags li{font-size:12.5px}}
 </style>
-</head><body><a class="skip" href="#main">コンテンツへスキップ</a><header class="site-head"><div class="head-in"><a class="mark mark-logo" href="./" aria-label="madebydavidmartin、ホーム"><img src="https://studio.madebydavidmartin.com/img/logo-madebydavidmartin-portfolio.png" alt="madebydavidmartin ポートフォリオ" width="505" height="99"></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span></span>メニュー</button><nav class="nav" id="site-nav" aria-label="メイン"><a href="work.html">私が解決する課題</a><a href="method.html">手法</a><span class="dd"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">映像制作<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dd-menu"><a href="flamingo.html">FlaminGo</a><a href="fizzypop.html">Fizzy Pop</a><a href="orivex.html">ORIVEX ARC-7</a><a href="solentei.html">SOLENTEI 369</a><a href="occupied.html">OCCUPIED</a></span></span><a href="video.html">制作プロセス</a><a href="djc.html">DJC Media</a><a href="about.html">プロフィール</a><a href="https://studio.madebydavidmartin.com/" lang="en">English</a><a class="nav-course" href="https://madebydavidmartin.com/course/" target="_blank" rel="noopener">Director&rsquo;s Chair 講座</a></nav><a class="course-btn" href="https://madebydavidmartin.com/course/" target="_blank" rel="noopener"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="cb-tx"><b>Director&rsquo;s Chair</b><small>AI活用講座</small></span></a></div></header><main class="wrap" id="main">
+</head><body><a class="skip" href="#main">コンテンツへスキップ</a><header class="site-head"><div class="head-in"><a class="mark mark-logo" href="./" aria-label="madebydavidmartin、ホーム"><img src="https://studio.madebydavidmartin.com/img/logo-madebydavidmartin-portfolio.png" alt="madebydavidmartin ポートフォリオ" width="505" height="99"></a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span></span>メニュー</button><nav class="nav" id="site-nav" aria-label="メイン"><a href="work.html">クリエイティブの可能性</a><a href="method.html">手法</a><span class="dd"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">映像作品<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dd-menu"><a href="skylet.html">SKYLET</a><a href="flamingo.html">FlaminGo</a><a href="fizzypop.html">Fizzy Pop</a><a href="orivex.html">ORIVEX ARC-7</a><a href="solentei.html">SOLENTEI 369</a><a href="occupied.html">OCCUPIED</a></span></span><a href="djc.html">DJC Media</a><span class="dd"><button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false">David<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="dd-menu"><a href="about.html">プロフィール</a><a href="video.html">制作プロセス</a></span></span><a href="https://studio.madebydavidmartin.com/" lang="en">English</a><a class="nav-course" href="https://madebydavidmartin.com/course/" target="_blank" rel="noopener">Director&rsquo;s Chair 講座</a></nav><a class="course-btn" href="https://madebydavidmartin.com/course/" target="_blank" rel="noopener"><span class="cb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span class="cb-tx"><b>Director&rsquo;s Chair</b><small>AI活用講座</small></span></a></div></header><main class="wrap" id="main">
 <style>
 .fws{font-size:clamp(28px,4.4vw,54px);line-height:1.14;font-weight:600;letter-spacing:-.015em;max-width:22ch;margin:0 0 18px}
 .fws em{color:var(--blue);font-style:normal}
@@ -224,26 +233,21 @@ main .cine::after{opacity:1;inset:0 auto;left:50%;width:100vw;transform:translat
   <div class="cine-in">
     <div class="cine-hero">
       <div class="cine-copy">
-        <h1 class="cine-title">AIで<em>アイデア</em>を<br>形にします</h1>
-        <p class="cine-sub">映像にこだわるクリエイティブディレクション</p>
-        <p class="cine-lede">プロジェクトを最初のアイデアから完成まで手がけます。映画と映像制作、ブランドとマーケティングキャンペーン、デジタルコンテンツ、事業開発にわたる経験を持ち、チームのスピードを上げるAIシステムとワークフローを構築します。撮影の演出や提案書の執筆も、その裏側にあるプロセスの設計も、同じように対応します。</p>
-        <div class="btns"><a class="btn btn-primary btn-cine" href="video.html">作品を見る</a><a class="btn btn-ghost btn-ghost-cine" href="method.html">手法を見る</a></div>
+        <h1 class="cine-title"><em>アイデア</em>を<br>形にします</h1>
+        <p class="cine-lede">プロジェクトを最初のアイデアから完成まで手がけます。ブランドとマーケティングキャンペーン、デジタル映像制作、デジタルコンテンツ、事業開発にわたる経験を持ち、チームのスピードを上げるAIシステムとワークフローを構築します。</p>
+        <div class="btns"><a class="btn btn-ghost btn-ghost-cine" href="method.html">手法</a><a class="btn btn-problems" href="work.html">クリエイティブの可能性</a></div>
       </div>
       <div class="cine-visual hero-latest">
+        <p class="hl-eyebrow">最新の仕事</p>
         <div class="hl-card">
-          <div class="hl-top"><img class="hl-logo" src="https://studio.madebydavidmartin.com/img/flamingo/logo-badge.png" alt="flaminGO" width="312" height="110"><h2 class="hl-title" style="margin:0;font-size:clamp(19px,1.7vw,23px);text-align:right">flaminGO Mobile：「Hold, Please」</h2></div>
-          <video controlsList="nodownload" controls playsinline preload="none" poster="https://studio.madebydavidmartin.com/img/flamingo/hold-please-thumbnail.jpg" aria-label="flaminGO Mobile、Hold, Please、45秒のスペックCM"><source src="https://studio.madebydavidmartin.com/video/hold-please.mp4" type="video/mp4">お使いのブラウザは動画を再生できません。 <a href="https://studio.madebydavidmartin.com/video/hold-please.mp4">MP4をダウンロード</a>.</video>
+          <div class="hl-top"><img class="hl-logo" src="https://studio.madebydavidmartin.com/img/skylet/wordmark-navy-whitebubbles.png" alt="SKYLET" width="3000" height="916"><h2 class="hl-title" style="margin:0;font-size:clamp(19px,1.7vw,23px);text-align:right">SKYLET Sparkling Water：「Feel the Lift」</h2></div>
+          <div class="hl-vid"><video controlsList="nodownload" controls playsinline preload="none" poster="https://studio.madebydavidmartin.com/img/skylet/SKYLET_poster_english_1280x720.jpg" aria-label="SKYLET Sparkling Water、Feel the Lift、30秒のスペックCM"><source src="https://studio.madebydavidmartin.com/video/SKY_Lift_v8_song_web.mp4" type="video/mp4">お使いのブラウザは動画を再生できません。 <a href="https://studio.madebydavidmartin.com/video/SKY_Lift_v8_song_web.mp4">MP4をダウンロード</a>.</video></div>
           <div class="hl-body">
-            <p class="hl-line">Frankieは大手キャリアの保留で3時間も待たされています。flaminGOは1コール目で応答します。すると今度は、保留に戻してほしいと頼みます。<span class="hl-specs">45秒 &middot; スペックCM</span></p>
-            <a class="hl-link" href="flamingo.html">3本のフィルムと制作方法を見る &rarr;</a>
+            <div class="hl-row">
+              <p class="hl-specsline">30秒 &middot; コマーシャル</p>
+              <a class="hl-link" href="skylet.html">3つのバージョンをすべて見る</a>
+            </div>
           </div>
-        </div>
-        <div class="hl-hold">
-          <h3>保留が恋しいですか。きっとそうでしょう。</h3>
-          <p>flaminGO Mobile「Hold, Please」の保留音声フルバージョンです。全108秒です。</p>
-          <div class="hold-row"><button class="hold-btn" id="holdBtnHome" type="button">保留にする</button><span class="hold-pill" id="holdPillHome">保留中 0:00</span></div>
-          <p class="hold-note" id="holdNoteHome">お客様のお電話は大切に承っております。</p>
-          <audio id="holdAudioHome" src="https://studio.madebydavidmartin.com/audio/hold-music.mp3" preload="none" loop></audio>
         </div>
       </div>
     </div>
@@ -305,13 +309,13 @@ main .cine::after{opacity:1;inset:0 auto;left:50%;width:100vw;transform:translat
 #selected-video .btn-page-k{background:#16130E;color:#fff}
 #selected-video .btn-page-k:hover{background:#000;color:#fff}
 </style>
-<section class="pjump" aria-label="「私が解決する課題」セクションについて">
+<section class="pjump" aria-label="「クリエイティブの可能性」セクションについて">
   <div class="pjump-in">
-    <div><span class="eyebrow">概要</span><h2><a href="#problems">私が解決する課題。</a></h2></div>
+    <div><span class="eyebrow">概要</span><h2><a href="#problems">クリエイティブの可能性。</a></h2></div>
     <div class="pjump-r"><a class="pjump-link" href="#problems">セクションへ移動 &darr;</a></div>
   </div>
   <ul class="pjump-tags">
-    <li>映像・映画の演出</li>
+    <li>デジタル動画</li>
     <li>CM・ブランドキャンペーン</li>
     <li>ブランドアイデンティティ・リニューアル</li>
     <li>マーケティング資料・販促物</li>
@@ -328,7 +332,7 @@ main .cine::after{opacity:1;inset:0 auto;left:50%;width:100vw;transform:translat
 
 <section class="sec band-white" id="selected-video">
   <div class="sec-head"><div><span class="eyebrow">スポットライト</span><h2>高さと幅。</h2></div><p><a href="video.html">すべての映像 &rarr;</a></p></div>
-  <p class="lede" style="max-width:700px">幅と技量を示すために選んだショーケースです。モバイルキャリアのマスコットCM2本、4つの方法で制作した1970年代のコーラ企画、フラッグシップのプロダクトフィルム、高級車のCM、そして短編映画です。いずれも最初から最後まで演出しました。全アーカイブは映像ページにあります。サイバーセキュリティ6部作シリーズとDJCカタログもそちらでご覧いただけます。</p>
+  <p class="lede" style="max-width:700px">幅と技量を示すために選んだショーケースです。モバイルキャリアのマスコットCM1本、2つの語り口で描くスパークリングウォーターのCM、4つの方法で制作した1970年代のコーラ企画、フラッグシップのプロダクトフィルム、高級車のCM、そして短編映画です。いずれも最初から最後まで演出しました。全アーカイブは映像ページにあります。サイバーセキュリティ6部作シリーズとDJCカタログもそちらでご覧いただけます。</p>
       <div class="show-grid">
     <div class="mini-prod">
       <span class="eyebrow">スペックCM &middot; モバイルキャリア</span>
@@ -338,11 +342,11 @@ main .cine::after{opacity:1;inset:0 auto;left:50%;width:100vw;transform:translat
       <a class="guide-link" href="guides/flamingo-production-guide.html" target="_blank" rel="noopener">制作ガイドを見る &rarr;</a>
     </div>
 <div class="mini-prod">
-      <span class="eyebrow">スペックCM &middot; モバイルキャリア</span>
-      <h3>flaminGO Mobile: Flag on the Play.</h3><figure class="feature-vid"><video controlsList="nodownload" controls playsinline preload="none" poster="https://studio.madebydavidmartin.com/img/flamingo/fop-poster.jpg" aria-label="flaminGO Mobile、Flag on the Play、23秒のビッグゲーム向けスペックCM"><source src="https://studio.madebydavidmartin.com/video/flag-on-the-play.mp4" type="video/mp4">お使いのブラウザは動画を再生できません。 <a href="https://studio.madebydavidmartin.com/video/flag-on-the-play.mp4">MP4をダウンロード</a>.</video></figure>
-      <a class="page-pill" href="flamingo.html#flag-on-the-play">flaminGO公式ページ &rarr;</a>
-      <p>Flag on the Play。23秒。7万人のスタジアムが保留状態となり、審判シャツを着たFrankieがホールディングのフラッグを投げます。脚本と演出は私です。</p>
-      <a class="guide-link" href="guides/flag-on-the-play-production-guide.html" target="_blank" rel="noopener">制作ガイドを見る &rarr;</a>
+      <span class="eyebrow">スペックCM &middot; スパークリングウォーター</span>
+      <h3>SKYLET Sparkling Water.</h3><figure class="feature-vid"><video controlsList="nodownload" controls playsinline preload="none" poster="https://studio.madebydavidmartin.com/img/skylet/SKYLET_poster_english_1280x720.jpg" aria-label="SKYLET Sparkling Water、Feel the Lift、ボイスオーバー版、30秒のスペックCM"><source src="https://studio.madebydavidmartin.com/video/skylet-vo.mp4" type="video/mp4">お使いのブラウザは動画を再生できません。 <a href="https://studio.madebydavidmartin.com/video/skylet-vo.mp4">MP4をダウンロード</a>.</video></figure>
+      <a class="page-pill" href="skylet.html">SKYLET公式ページ &rarr;</a>
+      <p>Feel the Lift。30秒。焼けつく街、屋上がひとつ、冷えたボトルが1本、そしてスポット全体を運ぶボイスオーバー。ソング版はこのページのトップにあります。脚本と演出は私です。</p>
+      <a class="guide-link" href="https://studio.madebydavidmartin.com/guides/skylet-2026-production-guide.html" target="_blank" rel="noopener">制作ガイドを見る &rarr;</a>
     </div>
 <div class="mini-prod">
       <span class="eyebrow">スペックCM &middot; 1970年代のコーラ</span>
@@ -426,7 +430,7 @@ main .cine::after{opacity:1;inset:0 auto;left:50%;width:100vw;transform:translat
 </style>
 
 <section class="sec band-white ps-sec" id="problems">
-  <div class="sec-head"><div><span class="eyebrow">概要</span><h2>私が解決する課題。</h2></div><p>このサイトの短い版です。私のところに届く課題と、その次に起こることです。</p></div>
+  <div class="sec-head"><div><span class="eyebrow">概要</span><h2>クリエイティブの可能性。</h2></div><p>このサイトの短い版です。私のところに届く仕事と、その次に起こることです。</p></div>
   <button class="ps-toggle" type="button" aria-expanded="false" aria-controls="psList">展開</button>
   <div class="ps-list ps-collapsed" id="psList">
     <div class="ps-row"><h3>AIへの支出は増えているのに、何も変わっていません。</h3><p>AIを、日常の使用に耐える、ガバナンスのある、定着した能力に変えます。エージェントが下書きし、人が決めます。</p></div>
@@ -446,17 +450,6 @@ main .cine::after{opacity:1;inset:0 auto;left:50%;width:100vw;transform:translat
 </main><footer class="foot" id="contact"><div class="wrap foot-in"><div class="foot-brand"><a class="mark foot-logo" href="./"><img src="https://studio.madebydavidmartin.com/img/logo-madebydavidmartin-wordmark-dark.png" alt="madebydavidmartin" width="2327" height="370"></a></div><div class="foot-cta"><h2>ご覧いただきありがとうございます。</h2><p>掲載内容があなたやチームのお役に立ちましたら、ぜひご連絡ください。</p><div class="btns"><a class="btn btn-light" href="mailto:david.angus.martin@gmail.com">メールで連絡</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/david-martin-7a246522" target="_blank" rel="noopener">LinkedInでつながる</a></div></div><nav class="foot-nav" aria-label="フッター"><a href="./" aria-current="page">ホーム</a><a href="work.html">作品</a><a href="video.html">映像</a><a href="method.html">手法</a><a href="about.html">プロフィール</a><a href="https://studio.madebydavidmartin.com/" lang="en">English</a><a href="contact.html">お問い合わせ</a><a href="occupied.html">OCCUPIED</a><a href="orivex.html">ORIVEX</a><a href="solentei.html">SOLENTEI 369</a><a href="fizzypop.html">Fizzy Pop!</a><a href="djc.html">DJC</a><a href="https://madebydavidmartin.com/course/" target="_blank" rel="noopener">Director&rsquo;s Chair 講座</a></nav><p class="foot-fine">個人ポートフォリオです。&copy; 2026 David Martin.</p></div></footer><script>
 (function(){var v=document.getElementById('cineVisual');if(!v)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var stage=v.querySelector('.fizz-stage');var hero=v.closest('.cine');var raf=null;function set(e){var r=stage.getBoundingClientRect();var x=(e.clientX-(r.left+r.width/2))/r.width;var y=(e.clientY-(r.top+r.height/2))/r.height;x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y));stage.style.setProperty('--mx',(x*16).toFixed(1)+'px');stage.style.setProperty('--my',(y*12).toFixed(1)+'px');}hero.addEventListener('pointermove',function(e){if(raf)return;raf=requestAnimationFrame(function(){raf=null;set(e);});});hero.addEventListener('pointerleave',function(){stage.style.setProperty('--mx','0px');stage.style.setProperty('--my','0px');});})();
 </script><script src="https://studio.madebydavidmartin.com/script.js?v=c1004"></script>
-<script>
-(function(){
-  var btn=document.getElementById('holdBtnHome'),pill=document.getElementById('holdPillHome'),note=document.getElementById('holdNoteHome'),au=document.getElementById('holdAudioHome'),t0=0,timer=null;
-  function fmt(s){return Math.floor(s/60)+':'+('0'+Math.floor(s%60)).slice(-2)}
-  function tick(){pill.textContent='保留中 '+fmt((Date.now()-t0)/1000)}
-  btn.addEventListener('click',function(){
-    if(au.paused){au.play();t0=Date.now();tick();timer=setInterval(tick,500);btn.textContent='切る';pill.classList.add('on');note.classList.add('on');}
-    else{au.pause();au.currentTime=0;clearInterval(timer);btn.textContent='保留にする';pill.classList.remove('on');note.classList.remove('on');pill.textContent='保留中 0:00';}
-  });
-})();
-</script>
 <script>
 (function(){var b=document.querySelector('.ps-toggle');if(!b)return;var l=document.getElementById('psList');b.addEventListener('click',function(){var collapsed=l.classList.toggle('ps-collapsed');b.setAttribute('aria-expanded',collapsed?'false':'true');b.textContent=collapsed?'展開':'折りたたむ';});})();
 </script></body><!-- rebuild trigger for hero-studio-warm.jpg -->
