@@ -31,7 +31,8 @@
 .mk ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .mk li{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--muted)}
 
-.slate-in.ph-hero{grid-template-columns:minmax(0,1fr)}
+.slate-in.ph-hero{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+@media(max-width:900px){.slate-in.ph-hero{grid-template-columns:minmax(0,1fr)}}
 .ph-hero .lede{max-width:62ch}
 /* ===== Method hero chair (Oct 2026, static) ===== */
 .chair-wrap{position:relative;width:min(100%,430px);margin:44px auto 0}
@@ -41,10 +42,15 @@
 /* ===== Page band rhythm (Oct 2026) ===== */
 @media(prefers-color-scheme:light){
 /* page accent: colored text matches banner */
-main{--blue:#5C1E28;--blue-deep:#471620;}
-main section.band-sage{background:#F2E4E6;box-shadow:0 0 0 100vmax #F2E4E6;clip-path:inset(0 -100vmax)}
-main section.band-sun{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}/* Night-mode guard: this area is designed light (white). In dark mode the site palette flips text to light, which would wash out here, so the light values are pinned and text stays dark. */@media (prefers-color-scheme:dark){main section.band-sun{--ink:#15191C;--muted:#5C5F5E;--line:#E3DED3;--card:#FFFDF9;--blue:#0E6B5C;--blue-deep:#0A5146;color:#15191C;color-scheme:light}}
-main section.cta-band-white{background:#5C1E28;box-shadow:0 0 0 100vmax #5C1E28;color:#fff}
+main{--blue:#C15334;--blue-deep:#9C3D22;}
+main section.band-sage{background:#E9D9C3;box-shadow:0 0 0 100vmax #E9D9C3;clip-path:inset(0 -100vmax)}
+main section.band-sun{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}/* Night-mode guard: this area is designed light (white). In dark mode the site palette flips text to light, which would wash out here, so the light values are pinned and text stays dark. */@media (prefers-color-scheme:dark){main section.band-sun{--ink:#15191C;--muted:#5C5F5E;--line:#E3DED3;--card:#FFFDF9;--blue:#C15334;--blue-deep:#9C3D22;color:#15191C;color-scheme:light}}
+main section.cta-band-white{background:#C15334;box-shadow:0 0 0 100vmax #C15334;color:#fff}
+.method-eliza{margin:0;min-width:0;position:relative;z-index:2}
+.method-eliza-frame{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px rgba(0,0,0,.5),0 4px 18px rgba(0,0,0,.35);background:#000}
+.method-eliza video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.method-eliza figcaption{margin-top:11px;padding:0 6px;color:rgba(255,255,255,.85);font-size:14px;line-height:1.45}
+@media(max-width:900px){.method-eliza{width:100%}}
 main section.cta-band-white .cta-in h2{color:#fff}
 main section.cta-band-white .cta-in p{color:rgba(255,255,255,.72)}
 main section.cta-band-white .btn-primary{background:#fff;color:#121619}
@@ -84,6 +90,10 @@ main section.cta-band-white .btn-primary{background:#fff;color:#121619}
       <p class="lede">この椅子はアナロジーです。映画だけの話ではなく、映像だけの話でもありません。</p>
       <p class="lede">仕事が何であれ、映画、コードベース、文書、キャンペーン、ワークフローであれ、AIは今や制作の大きな部分を担います。それでも誰かが監督しなければなりません。意図を設定し、ツールを選び、仕事をブリーフし、指示を与え、テイクを判断し、何を公開するかを決めることです。それがディレクターの仕事であり、クルーがモデルで構成されても消えません。AIはクルーです。ディレクターは今もディレクターです。</p>
     </div>
+    <figure class="method-eliza ph-visual">
+      <div class="method-eliza-frame"><video controlsList="nodownload" controls playsinline preload="none" poster="https://studio.madebydavidmartin.com/img/eliza-effect-poster.jpg" width="1920" height="1080" aria-label="The ELIZA Effect、2分31秒：良いAIプロンプトでも悪い結果になる理由"><source src="https://studio.madebydavidmartin.com/video/eliza-effect.mp4" type="video/mp4">お使いのブラウザは動画を再生できません。 <a href="https://studio.madebydavidmartin.com/video/eliza-effect.mp4">フィルムをダウンロード（MP4、2:31）</a>。</video></div>
+      <figcaption>The ELIZA Effect &middot; 良いAIプロンプトでも悪い結果になる理由 &middot; 2:31</figcaption>
+    </figure>
     <dl class="credits ph-credits">
       <div><dt>概要</dt><dd>あらゆる仕事でAIを監督するためのアナロジー</dd></div>
       <div><dt>基盤</dt><dd>カタログ規模で映画と映像を監督した経験と、テクノロジー企業の中でAIシステムを構築した経験から生まれました</dd></div>
@@ -91,6 +101,22 @@ main section.cta-band-white .btn-primary{background:#fff;color:#121619}
     </dl>
   </div>
 </section>
+
+<style>
+.rtf-method{background:#1B1F21;color:#F0ECE2;box-shadow:0 0 0 100vmax #1B1F21;clip-path:inset(0 -100vmax);padding:clamp(44px,6vw,72px) 0}
+.rtf-method .rtf-k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F08A4B;margin:0 0 12px}
+.rtf-method h2{color:#fff}
+.rtf-method p.rtf-mp{color:#D8D4C9;font-size:17px;line-height:1.65;max-width:66ch;margin:0 0 22px}
+.rtf-method .rtf-go{display:inline-flex;align-items:center;min-height:44px;padding:10px 22px;border-radius:999px;background:#D6591D;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.rtf-method .rtf-go:hover{background:#B74A16}.rtf-method .rtf-go:focus-visible{outline:3px solid #F08A4B;outline-offset:3px}
+</style>
+<section class="rtf-method"><div class="wrap">
+<p class="rtf-k">ビフォーアフター</p>
+<h2>修正を見る</h2>
+<p class="rtf-mp">演出はショットの単位で最もよく見えます。Raw to Finalでは、私の8作品から21の生のAIテイク、その問題点、そして完成ショットを紹介します。編集と音響の修正が12、撮り直しが9、そしてその違いを見分ける判断です。</p>
+<a class="rtf-go" href="raw-to-final.html">Raw to Finalを見る、3:12</a>
+</div></section>
+
 
 <section class="sec band-white">
   <div class="sec-head"><div><span class="eyebrow">着想</span><h2>なぜディレクションが重要なのか。</h2></div></div>
@@ -238,5 +264,5 @@ main section.cta-band-white .btn-primary{background:#fff;color:#121619}
   <p style="margin-top:18px"><a class="btn btn-primary" href="https://madebydavidmartin.com/course/" target="_blank" rel="noopener">無料講座を始める &rarr;</a></p>
 </section>
 
-<section class="band cta-band"><div class="cta-in"><div><h2>手法の実践をご覧ください。</h2><p>この手法で進められた制作のケーススタディです。</p></div><a class="btn btn-light" href="work.html">選出作品 &rarr;</a></div></section>
+
 </main><footer class="foot" id="contact"><div class="wrap foot-in"><div class="foot-brand"><a class="mark foot-logo" href="./"><img src="https://studio.madebydavidmartin.com/img/logo-madebydavidmartin-wordmark-dark.png" alt="madebydavidmartin" width="2327" height="370"></a></div><div class="foot-cta"><h2>ご覧いただきありがとうございます。</h2><p>掲載内容があなたやチームのお役に立ちましたら、ぜひご連絡ください。</p><div class="btns"><a class="btn btn-light" href="mailto:david.angus.martin@gmail.com">メールで連絡</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/david-martin-7a246522" target="_blank" rel="noopener">LinkedInでつながる</a><a class="btn btn-ghost" href="https://www.youtube.com/@madebydavidmartin" target="_blank" rel="noopener">YouTube</a></div></div><nav class="foot-nav" aria-label="フッター"><a href="./">ホーム</a><a href="work.html">作品</a><a href="method.html" aria-current="page">手法</a><a href="video.html">映像</a><a href="callistos.html">Callisto&rsquo;s</a><a href="halden.html">Halden</a><a href="pactline.html">Pactline</a><a href="orivex.html">ORIVEX</a><a href="solentei.html">SOLENTEI 369</a><a href="flamingo.html">flaminGO</a><a href="fizzypop.html">Fizzy Pop!</a><a href="seazn.html">SEAZN</a><a href="occupied.html">OCCUPIED</a><a href="colossi.html">COLOSSI</a><a href="already-playing.html">11:11 Sound Club</a><a href="skylet.html">SKYLET</a><a href="tsuzuku.html">TSUZUKU</a><a href="djc.html">DJC</a><a href="about.html">プロフィール</a><a href="https://studio.madebydavidmartin.com/method.html" lang="en">English</a><a href="https://madebydavidmartin.com/course/" target="_blank" rel="noopener">Director&rsquo;s Chair 講座</a></nav><p class="foot-fine">個人ポートフォリオです。&copy; 2026 David Martin。</p></div></footer><script src="https://studio.madebydavidmartin.com/script.js?v=c1004"></script></body></html>
