@@ -303,14 +303,15 @@ h2,h3{letter-spacing:0}
 </style>
 
 <style id="hero-stage">
-/* Dec 31, 2026: SOBANI stage, faded, behind the hero (David) */
+/* Dec 31, 2026: SOBANI river chase, faded, behind the hero (David) */
 .hero-stage{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:hidden}
-.hero-stage img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;object-position:50% 45%;opacity:.6;filter:saturate(.85)}
-.hero-stage::after{content:"";position:absolute;inset:0;background:radial-gradient(46vw 60vh at 50% 48%,rgba(13,22,38,.80),rgba(13,22,38,.56) 55%,rgba(13,22,38,0) 100%),linear-gradient(180deg,rgba(13,22,38,.35),rgba(13,22,38,0) 30%,rgba(13,22,38,0) 65%,rgba(13,22,38,.7))}
+.hero-stage img{position:absolute;inset:0;width:100%;max-width:none;height:100%;object-fit:cover;object-position:50% 60%;opacity:.62;filter:saturate(.9)}
+.hero-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,22,38,0) 10%,rgba(13,22,38,.62) 30%,rgba(13,22,38,.62) 70%,rgba(13,22,38,0) 90%),radial-gradient(42vw 60vh at 50% 48%,rgba(13,22,38,.62),rgba(13,22,38,0) 100%),linear-gradient(180deg,rgba(13,22,38,.35),rgba(13,22,38,0) 30%,rgba(13,22,38,0) 65%,rgba(13,22,38,.7))}
 .hero-proof span,.hero-how a>span{color:#E6E9EC!important}
-@media(max-width:900px){.hero-stage img{object-position:14% 50%;opacity:.5}.hero-stage::after{background:linear-gradient(180deg,rgba(13,22,38,.45),rgba(13,22,38,.62) 60%,rgba(13,22,38,.80))}}
+@media(max-width:1500px) and (min-width:901px){.hero-stage::after{background:linear-gradient(90deg,rgba(13,22,38,.10),rgba(13,22,38,.66) 14%,rgba(13,22,38,.66) 86%,rgba(13,22,38,.10)),linear-gradient(180deg,rgba(13,22,38,.10),rgba(13,22,38,.20) 55%,rgba(13,22,38,.55))}}
+@media(max-width:900px){.hero-stage img{object-position:9% 50%;opacity:.5}.hero-stage::after{background:linear-gradient(180deg,rgba(13,22,38,.45),rgba(13,22,38,.62) 60%,rgba(13,22,38,.80))}}
 </style>
-<section class="cine"><div class="hero-stage" aria-hidden="true"><img src="https://studio.madebydavidmartin.com/img/hero-jp-sobani-stage-v1.jpg" alt="" width="1920" height="1080" fetchpriority="high"></div>
+<section class="cine"><div class="hero-stage" aria-hidden="true"><img src="https://studio.madebydavidmartin.com/img/hero-jp-sobani-river-v1.jpg" alt="" width="2765" height="1080" fetchpriority="high"></div>
   <div class="cine-in">
     <div class="cine-hero">
       <div class="cine-copy">
